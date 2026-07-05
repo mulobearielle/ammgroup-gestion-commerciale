@@ -1,0 +1,24 @@
+"""Configuration générale de l'application AMMGROUP."""
+
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+APP_NAME = "AMMGROUP - Gestion commerciale"
+DATABASE_PATH = str(BASE_DIR / "data" / "ammgroup.db")
+WINDOW_SIZE = "1280x760"
+MIN_WINDOW_WIDTH = 1080
+MIN_WINDOW_HEIGHT = 650
+CURRENCY = "FC"
+
+# Palette graphique
+COLOR_SIDEBAR = "#17202A"
+COLOR_SIDEBAR_HOVER = "#253545"
+COLOR_PRIMARY = "#D97706"
+COLOR_PRIMARY_DARK = "#B45309"
+COLOR_BACKGROUND = "#F3F4F6"
+COLOR_CARD = "#FFFFFF"
+COLOR_TEXT = "#1F2937"
+COLOR_MUTED = "#6B7280"
+COLOR_SUCCESS = "#15803D"
+COLOR_DANGER = "#B91C1C"
+COLOR_BORDER = "#E5E7EB"

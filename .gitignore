@@ -1,0 +1,5 @@
+# Base de données locale
+data/*.db
+
+# Conserver le dossier data dans GitHub
+!data/.gitkeep

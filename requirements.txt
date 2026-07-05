@@ -1,0 +1,2 @@
+# Aucune dépendance externe obligatoire.
+# Tkinter et sqlite3 sont fournis avec Python sous Windows.
