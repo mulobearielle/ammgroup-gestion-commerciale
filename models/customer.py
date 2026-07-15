@@ -1,25 +1,38 @@
-from models.person import Person  # Importe la classe Person de laquelle hériter.
+"""Modèle représentant un client."""
 
-# Ce module définit le modèle Client, qui étend Person avec des informations
-# spécifiques aux clients de l'entreprise.
+from models.person import Person
 
-class Customer(Person):  # Déclare une classe Customer héritant de Person.
-    """Client de l'entreprise."""  # Docstring décrivant la classe Customer.
 
-    def __init__(self, name: str, phone: str, address: str = "") -> None:  # Constructeur du client.
-        super().__init__(name, phone)  # Initialise les attributs de base via la classe parente.
-        self.__address = address.strip()  # Stocke l'adresse du client après suppression des espaces.
+class Customer(Person):
+    """Client de l'entreprise AMMGROUP."""
 
-    @property  # Indique que la méthode suivante est un getter.
-    def address(self) -> str:  # Getter pour l'attribut adresse.
-        return self.__address  # Retourne l'adresse privée du client.
+    def __init__(
+        self,
+        name: str,
+        phone: str,
+        address: str = "",
+    ) -> None:
+        """Initialise un client."""
+        super().__init__(name, phone)
+        self.address = address
 
-    @address.setter  # Indique que la méthode suivante est le setter pour address.
-    def address(self, value: str) -> None:  # Setter pour mettre à jour l'adresse du client.
-        self.__address = value.strip()  # Stocke l'adresse après suppression des espaces.
+    @property
+    def address(self) -> str:
+        """Retourne l'adresse du client."""
+        return self.__address
 
-    def get_role(self) -> str:  # Méthode retournant le rôle du modèle.
-        return "Client"  # Retourne la chaîne représentant le rôle.
+    @address.setter
+    def address(self, value: str) -> None:
+        """Valide et enregistre l'adresse du client."""
+        if not isinstance(value, str):
+            value = ""
 
-    def get_description(self) -> str:  # Méthode retournant la description du client.
-        return f"Client : {self.name} - {self.phone}"  # Retourne une description incluant le nom et le téléphone.
+        self.__address = value.strip()
+
+    def get_role(self) -> str:
+        """Retourne le rôle du client."""
+        return "Client"
+
+    def get_description(self) -> str:
+        """Retourne une description du client."""
+        return f"{self.get_role()} : {self.name} - {self.phone}"
